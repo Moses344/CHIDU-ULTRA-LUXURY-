@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIDU™ GLOBAL ULTRA</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#0a0a0a;color:white}
+header{display:flex;justify-content:space-between;padding:20px;background:black}
+nav a{color:white;margin-left:15px;text-decoration:none;cursor:pointer}
+section{display:none;padding:20px;text-align:center}
+.active{display:block}
+.hero{height:60vh;display:flex;flex-direction:column;justify-content:center}
+.products{display:flex;flex-wrap:wrap;justify-content:center}
+.card{background:#141414;margin:15px;padding:15px;width:260px;border-radius:12px}
+.card img{width:100%;border-radius:10px}
+button{padding:10px;border:none;background:white;color:black;margin-top:10px;width:100%;cursor:pointer}
+input{padding:10px;margin:5px;width:80%}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>CHIDU™ GLOBAL</h2>
+<nav>
+<a onclick="show('home')">Home</a>
+<a onclick="show('reels')">Reels</a>
+<a onclick="show('login')">Account</a>
+<a onclick="show('cart')">Cart 🛒</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<h1>CHIDU GLOBAL FASHION</h1>
+<p>Luxury • Influence • Power</p>
+</div>
+
+<div class="products">
+
+<div class="card">
+<img src="https://picsum.photos/400?1">
+<h3>Global Hoodie</h3>
+<p>₦45,000</p>
+<button onclick="addToCart('Global Hoodie','45000')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?2">
+<h3>Empire Tee</h3>
+<p>₦22,000</p>
+<button onclick="addToCart('Empire Tee','22000')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400?3">
+<h3>Runway Jacket</h3>
+<p>₦65,000</p>
+<button onclick="addToCart('Runway Jacket','65000')">Add</button>
+</div>
+
+</div>
+</section>
+
+<!-- REELS -->
+<section id="reels">
+<h2>Fashion Reels</h2>
+<video width="300" controls></video>
+<video width="300" controls></video>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<h2>Member Login</h2>
+<input placeholder="Email"><br>
+<input placeholder="Password" type="password"><br>
+<button>Login</button>
+</section>
+
+<!-- CART -->
+<section id="cart">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<button onclick="checkout()">Checkout via WhatsApp</button>
+</section>
+
+<script>
+
+function show(page){
+document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+if(page==="cart"){loadCart()}
+}
+
+function addToCart(name,price){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart.push({name,price});
+localStorage.setItem("cart",JSON.stringify(cart));
+alert(name+" added to cart 🛒");
+}
+
+function loadCart(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let output="";
+cart.forEach(item=>{
+output += "<p>"+item.name+" - ₦"+item.price+"</p>";
+});
+document.getElementById("cartItems").innerHTML=output;
+}
+
+function checkout(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let message="Hello CHIDU GLOBAL:%0A";
+cart.forEach(item=>{
+message+=item.name+" - ₦"+item.price+"%0A";
+});
+window.open("https://wa.me/2349151984932?text="+message);
+}
+
+</script>
+
+</body>
+</html>
